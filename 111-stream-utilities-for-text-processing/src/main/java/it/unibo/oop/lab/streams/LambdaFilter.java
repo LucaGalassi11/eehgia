@@ -7,8 +7,10 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -37,10 +39,14 @@ public final class LambdaFilter extends JFrame {
     @Serial
     private static final long serialVersionUID = 1760990730218643730L;
 
+    private static final String ANY_NON_WORD = "(\\s|\\p{Punct})+";
+
     private enum Command {
-        /**
-         * Commands.
-         */
+
+        LISTALPHABETICAL("list in alphabetical", t-> Arrays.stream(t.split("\s")).sorted().collect(Collectors.joining())),
+        COUNTLINES("count lines", t-> String.valueOf(t.lines().count())),
+        COUNTCHARS("count chars", t-> String.valueOf(t.chars().count())),
+        TOLOWER("to lower case", t-> t.toLowerCase()),
         IDENTITY("No modifications", Function.identity());
 
         private final String commandName;
